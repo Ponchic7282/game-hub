@@ -98,10 +98,10 @@
         <label>Ссылка на браузерную игру (https://...) *</label>
         <input type="url" id="f-url" placeholder="https://...">
         
-        <label>Ссылка на картинку-обложку (необязательно)</label>
-        <input type="url" id="f-img" placeholder="https://...">
-        
-        <div class="hint">После нажатия кнопки откроется страница GitHub для подтверждения. Там нужно нажать зелёную кнопку <b>Create</b>. Игра появится на сайте после проверки модератором.</div>
+        <div class="hint" style="background: #252525; padding: 10px; border-radius: 6px; border: 1px dashed #555; color: #ddd;">
+            🖼️ <b>Как загрузить обложку (PNG/JPG):</b><br>
+            Нажми кнопку ниже. Когда откроется окно GitHub, просто <b>перетащи картинку с компьютера</b> прямо в поле текста (или нажми скрепку снизу) и нажми <b>Create</b>.
+        </div>
         
         <div class="form-actions">
             <button class="btn" style="flex:1;" onclick="submitGame()">Продолжить через GitHub</button>
@@ -185,7 +185,6 @@
         const genre = document.getElementById('f-genre').value;
         const desc = document.getElementById('f-desc').value.trim();
         const url = document.getElementById('f-url').value.trim();
-        const img = document.getElementById('f-img').value.trim();
 
         if (!title || !desc || !url.startsWith('https://')) {
             alert('Пожалуйста, заполни название, описание и правильную ссылку (начинается с https://)');
@@ -194,7 +193,7 @@
 
         const user = window.location.hostname.split('.')[0];
         const repo = window.location.pathname.split('/')[1];
-        const text = `Название: ${title}\nЖанр: ${genre}\nОписание: ${desc}\nСсылка на игру: ${url}\nОбложка: ${img}`;
+        const text = `Название: ${title}\nЖанр: ${genre}\nОписание: ${desc}\nСсылка на игру: ${url}\n\n(Перетащи сюда PNG/JPG обложку перед нажатием Create):`;
         const baseUrl = ['https:', '', 'github.com', user, repo, 'issues', 'new'].join('/');
         const fullUrl = baseUrl + '?title=' + encodeURIComponent('Игра: ' + title) + '&body=' + encodeURIComponent(text);
 
