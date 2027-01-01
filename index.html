@@ -72,9 +72,12 @@
 <div class="modal" id="player-modal">
     <div id="player-header">
         <span id="player-title" style="font-weight: bold; font-size: 18px;">Игра</span>
-        <button class="close-btn" onclick="closeGame()">✖ Закрыть игру</button>
+        <div style="display: flex; gap: 10px;">
+            <button class="close-btn" style="background: #2f81f7;" onclick="toggleFullscreen()">⛶ На весь экран</button>
+            <button class="close-btn" onclick="closeGame()">✖ Закрыть игру</button>
+        </div>
     </div>
-    <iframe id="game-frame" src="" sandbox="allow-scripts allow-same-origin allow-pointer-lock"></iframe>
+    <iframe id="game-frame" src="" allowfullscreen sandbox="allow-scripts allow-same-origin allow-pointer-lock"></iframe>
 </div>
 
 <div class="modal" id="form-modal">
@@ -210,6 +213,15 @@
     function closeGame() {
         document.getElementById('player-modal').style.display = 'none';
         document.getElementById('game-frame').src = '';
+    }
+
+    function toggleFullscreen() {
+        const frame = document.getElementById('game-frame');
+        if (frame.requestFullscreen) {
+            frame.requestFullscreen();
+        } else if (frame.webkitRequestFullscreen) {
+            frame.webkitRequestFullscreen();
+        }
     }
 </script>
 
