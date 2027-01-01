@@ -23,17 +23,21 @@ jobs:
           author = os.environ["ISSUE_AUTHOR"]
 
           title_m = re.search(r"Название:\s*(.+)", body)
+          genre_m = re.search(r"Жанр:\s*(.+)", body)
           desc_m = re.search(r"Описание:\s*(.+)", body)
           url_m = re.search(r"Ссылка на игру:\s*(https://[^\s]+)", body)
+          img_m = re.search(r"Обложка.*:\s*(https://[^\s]+)", body)
 
           if title_m and desc_m and url_m:
               with open("games.json", "r", encoding="utf-8") as f:
                   games = json.load(f)
               games.append({
                   "title": title_m.group(1).strip(),
+                  "genre": genre_m.group(1).strip() if genre_m else "Аркада",
                   "author": author,
                   "description": desc_m.group(1).strip(),
-                  "url": url_m.group(1).strip()
+                  "url": url_m.group(1).strip(),
+                  "image": img_m.group(1).strip() if img_m else ""
               })
               with open("games.json", "w", encoding="utf-8") as f:
                   json.dump(games, f, ensure_ascii=False, indent=2)
