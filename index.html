@@ -27,7 +27,7 @@
 
 <header>
     <h1>🎮 WebGameHub</h1>
-    <a href="https://github.com+" target="_blank" class="btn">+ Добавить игру (Войти через GitHub)</a>
+    <a href="#" id="add-game-btn" target="_blank" class="btn">+ Добавить игру (Войти через GitHub)</a>
 </header>
 
 <div class="grid" id="games-list">Загрузка игр...</div>
@@ -45,6 +45,12 @@
 </footer>
 
 <script>
+    // Сайт сам собирает правильную ссылку на форму добавления игры
+    const user = window.location.hostname.split('.')[0];
+    const repo = window.location.pathname.split('/')[1];
+    const template = encodeURIComponent("Название: \nОписание: \nСсылка на игру: ");
+    document.getElementById('add-game-btn').href = `https://github.com{user}/${repo}/issues/new?labels=new-game&title=Новая+игра&body=${template}`;
+
     fetch('games.json?v=' + Date.now())
         .then(response => response.json())
         .then(games => {
