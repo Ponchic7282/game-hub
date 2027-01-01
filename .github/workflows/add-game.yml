@@ -2,11 +2,11 @@ name: Add Browser Game
 
 on:
   issues:
-    types: [opened]
+    types: [labeled]
 
 jobs:
   add-game:
-    if: contains(github.event.issue.labels.*.name, 'new-game')
+    if: github.event.label.name == 'approved'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -51,4 +51,4 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           ISSUE_NUMBER: ${{ github.event.issue.number }}
-        run: gh issue close "$ISSUE_NUMBER" --repo "${{ github.repository }}" --comment "Игра успешно проверена и добавлена на сайт!"
+        run: gh issue close "$ISSUE_NUMBER" --repo "${{ github.repository }}" --comment "Игра проверена модератором и добавлена на сайт!"
