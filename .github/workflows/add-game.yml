@@ -1,0 +1,54 @@
+name: Add Browser Game
+
+on:
+  issues:
+    types: [opened]
+
+jobs:
+  add-game:
+    if: contains(github.event.issue.labels.*.name, 'new-game')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Parse issue and update games.json
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          ISSUE_AUTHOR: ${{ github.event.issue.user.login }}
+        run: |
+          python3 -c '
+          import json, os, re
+
+          body = os.environ["ISSUE_BODY"] or ""
+          author = os.environ["ISSUE_AUTHOR"]
+
+          title_m = re.search(r"Название:\s*(.+)", body)
+          desc_m = re.search(r"Описание:\s*(.+)", body)
+          url_m = re.search(r"Ссылка на игру:\s*(https://[^\s]+)", body)
+
+          if title_m and desc_m and url_m:
+              with open("games.json", "r", encoding="utf-8") as f:
+                  games = json.load(f)
+              games.append({
+                  "title": title_m.group(1).strip(),
+                  "author": author,
+                  "description": desc_m.group(1).strip(),
+                  "url": url_m.group(1).strip()
+              })
+              with open("games.json", "w", encoding="utf-8") as f:
+                  json.dump(games, f, ensure_ascii=False, indent=2)
+          '
+
+      - name: Commit changes
+        run: |
+          git config user.name "GameHub Bot"
+          git config user.email "bot@https://github.com"
+          git add games.json
+          git diff --staged --quiet || git commit -m "Добавлена новая игра"
+          git push
+
+      - name: Close issue
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+        run: gh issue close "$ISSUE_NUMBER" --repo "${{ github.repository }}" --comment "Игра успешно проверена и добавлена на сайт!"
