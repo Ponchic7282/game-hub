@@ -26,7 +26,9 @@ jobs:
           genre_m = re.search(r"Жанр:\s*(.+)", body)
           desc_m = re.search(r"Описание:\s*(.+)", body)
           url_m = re.search(r"Ссылка на игру:\s*(https://[^\s]+)", body)
-          img_m = re.search(r"Обложка.*:\s*(https://[^\s]+)", body)
+          
+          # Ищем либо прямую ссылку, либо картинку, перетащенную в GitHub
+          img_m = re.search(r"!\[.*?\]\((https://[^\s\)]+)\)", body) or re.search(r"<img[^>]+src=\"(https://[^\"]+)\"", body) or re.search(r"Обложка.*:\s*(https://[^\s]+)", body)
 
           if title_m and desc_m and url_m:
               with open("games.json", "r", encoding="utf-8") as f:
