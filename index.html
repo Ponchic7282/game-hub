@@ -4,84 +4,67 @@
     <meta charset="UTF-8">
     <title>WebGameHub — Площадка браузерных игр</title>
     <style>
-        :root {
-            --bg: #121212;
-            --card-bg: #1e1e1e;
-            --text: #ffffff;
-            --subtext: #888888;
-            --border: #333333;
-            --input-bg: #1e1e1e;
-        }
-        body.light-theme {
-            --bg: #f4f5f7;
-            --card-bg: #ffffff;
-            --text: #111111;
-            --subtext: #555555;
-            --border: #dddddd;
-            --input-bg: #ffffff;
-        }
+        :root { --bg: #121212; --card-bg: #1e1e1e; --text: #ffffff; --subtext: #888888; --border: #333333; --input-bg: #1e1e1e; }
+        body.light-theme { --bg: #f4f5f7; --card-bg: #ffffff; --text: #111111; --subtext: #555555; --border: #dddddd; --input-bg: #ffffff; }
         body { font-family: sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 20px; transition: background 0.2s, color 0.2s; }
         header { display: flex; flex-wrap: wrap; gap: 15px; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 15px; }
         .logo-area { display: flex; align-items: center; gap: 12px; }
         .badge { background: var(--card-bg); border: 1px solid var(--border); color: var(--subtext); padding: 4px 10px; border-radius: 12px; font-size: 13px; }
         .controls { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
-        #search-input { background: var(--input-bg); border: 1px solid var(--border); color: var(--text); padding: 10px 14px; border-radius: 6px; font-size: 14px; width: 220px; }
+        #search-input { background: var(--input-bg); border: 1px solid var(--border); color: var(--text); padding: 10px 14px; border-radius: 6px; font-size: 14px; width: 200px; }
         #search-input:focus { outline: none; border-color: #fa5c5c; }
-        .btn { background: #fa5c5c; color: white; padding: 10px 18px; border: none; border-radius: 6px; font-weight: bold; cursor: pointer; font-size: 14px; }
+        .btn { background: #fa5c5c; color: white; padding: 10px 16px; border: none; border-radius: 6px; font-weight: bold; cursor: pointer; font-size: 14px; }
         .btn:hover { background: #e04848; }
+        .btn-secondary { background: var(--card-bg); color: var(--text); border: 1px solid var(--border); padding: 10px 14px; border-radius: 6px; font-weight: bold; cursor: pointer; font-size: 14px; }
         .theme-btn { background: var(--card-bg); border: 1px solid var(--border); color: var(--text); padding: 9px 12px; border-radius: 6px; cursor: pointer; font-size: 16px; }
-
+        .user-pill { display: flex; align-items: center; gap: 8px; background: var(--card-bg); border: 1px solid var(--border); padding: 6px 12px; border-radius: 20px; font-size: 14px; }
+        .logout-btn { background: none; border: none; color: #fa5c5c; cursor: pointer; font-weight: bold; font-size: 13px; padding: 0 4px; }
         .genres { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 20px; }
         .genre-btn { background: var(--card-bg); color: var(--subtext); border: 1px solid var(--border); padding: 6px 14px; border-radius: 20px; cursor: pointer; font-size: 13px; }
-        .genre-btn:hover { border-color: #888; color: var(--text); }
         .genre-btn.active { background: #fa5c5c; color: white; border-color: #fa5c5c; font-weight: bold; }
-        
         .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; margin-top: 20px; }
-        .card { background: var(--card-bg); border-radius: 10px; border: 1px solid var(--border); overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; transition: transform 0.2s; }
-        .card:hover { transform: translateY(-4px); border-color: #666; }
-        .cover { width: 100%; height: 140px; object-fit: cover; background: linear-gradient(135deg, #252525, #1a1a2e); display: flex; align-items: center; justify-content: center; font-size: 40px; }
+        .card { background: var(--card-bg); border-radius: 10px; border: 1px solid var(--border); overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; }
+        .cover { width: 100%; height: 140px; object-fit: cover; background: #252525; display: flex; align-items: center; justify-content: center; font-size: 40px; }
         .card-body { padding: 15px; display: flex; flex-direction: column; flex-grow: 1; justify-content: space-between; }
         .tag { display: inline-block; background: rgba(250, 92, 92, 0.15); color: #fa5c5c; font-weight: bold; font-size: 11px; padding: 3px 8px; border-radius: 4px; margin-bottom: 8px; width: fit-content; }
         .card h3 { margin: 0 0 6px 0; }
         .author { color: var(--subtext); font-size: 13px; margin-bottom: 10px; }
         .card-actions { display: flex; gap: 8px; margin-top: 15px; }
         .play-btn { cursor: pointer; border: none; background: #2ea44f; color: white; padding: 10px 14px; border-radius: 5px; font-size: 14px; font-weight: bold; flex: 1; }
-        .play-btn:hover { background: #268a41; }
-        .share-btn { cursor: pointer; border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 10px 12px; border-radius: 5px; font-size: 14px; }
-        .share-btn:hover { border-color: #888; }
-        
+        .icon-btn { cursor: pointer; border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 10px 12px; border-radius: 5px; font-size: 14px; }
+        .icon-btn.fav-active { border-color: #fa5c5c; background: rgba(250, 92, 92, 0.15); }
         .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); z-index: 100; flex-direction: column; align-items: center; justify-content: center; }
         #player-header { width: 85%; max-width: 900px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; color: white; }
         iframe { width: 85%; max-width: 900px; height: 600px; border: 2px solid #444; border-radius: 8px; background: #000; }
         .close-btn { background: #da3633; color: white; border: none; padding: 8px 15px; border-radius: 5px; cursor: pointer; font-weight: bold; }
-        
-        .form-box { background: #1e1e1e; color: white; border: 1px solid #444; border-radius: 12px; padding: 24px; width: 90%; max-width: 420px; display: flex; flex-direction: column; gap: 12px; }
-        .form-box h2 { margin: 0 0 5px 0; font-size: 20px; }
-        .form-box label { font-size: 13px; color: #bbb; }
+        .form-box { background: #1e1e1e; color: white; border: 1px solid #444; border-radius: 12px; padding: 24px; width: 90%; max-width: 400px; display: flex; flex-direction: column; gap: 12px; }
         .form-box input, .form-box select, .form-box textarea { background: #121212; border: 1px solid #444; color: white; padding: 10px; border-radius: 6px; font-size: 14px; font-family: inherit; }
-        .form-box input:focus, .form-box select:focus, .form-box textarea:focus { outline: none; border-color: #fa5c5c; }
         .form-actions { display: flex; gap: 10px; margin-top: 8px; }
         .hint { font-size: 12px; color: #888; line-height: 1.4; }
-        
+        .auth-tabs { display: flex; gap: 10px; border-bottom: 1px solid #333; padding-bottom: 10px; }
+        .auth-tab { background: none; border: none; color: #888; font-weight: bold; cursor: pointer; font-size: 15px; padding: 4px 8px; }
+        .auth-tab.active { color: #fa5c5c; border-bottom: 2px solid #fa5c5c; }
+        .error-msg { color: #fa5c5c; font-size: 13px; display: none; }
         footer { margin-top: 50px; padding-top: 15px; border-top: 1px solid var(--border); color: var(--subtext); font-size: 12px; }
     </style>
 </head>
 <body>
-
 <header>
     <div class="logo-area">
         <h1 style="margin:0;">🎮 WebGameHub</h1>
         <span class="badge" id="games-count">0 игр</span>
     </div>
     <div class="controls">
-        <input type="text" id="search-input" placeholder="🔍 Поиск игры или автора..." oninput="filterGames()">
-        <button class="theme-btn" id="theme-toggle" onclick="toggleTheme()" title="Сменить тему">☀️</button>
+        <input type="text" id="search-input" placeholder="🔍 Поиск игры..." oninput="filterGames()">
+        <button class="theme-btn" id="theme-toggle" onclick="toggleTheme()">☀️</button>
+        <div id="auth-area"></div>
         <button class="btn" onclick="openForm()">+ Добавить игру</button>
     </div>
 </header>
 
 <div class="genres" id="genre-filters">
     <button class="genre-btn active" onclick="setGenre('Все', this)">Все игры</button>
+    <button class="genre-btn" id="fav-filter-btn" style="display:none;" onclick="setGenre('Избранное', this)">❤️ Избранное</button>
     <button class="genre-btn" onclick="setGenre('Аркада', this)">Аркада</button>
     <button class="genre-btn" onclick="setGenre('Головоломка', this)">Головоломка</button>
     <button class="genre-btn" onclick="setGenre('Экшен', this)">Экшен</button>
@@ -95,7 +78,7 @@
         <span id="player-title" style="font-weight: bold; font-size: 18px;">Игра</span>
         <div style="display: flex; gap: 10px;">
             <button class="close-btn" style="background: #2f81f7;" onclick="toggleFullscreen()">⛶ На весь экран</button>
-            <button class="close-btn" onclick="closeGame()">✖ Закрыть игру</button>
+            <button class="close-btn" onclick="closeGame()">✖ Закрыть</button>
         </div>
     </div>
     <iframe id="game-frame" src="" allowfullscreen sandbox="allow-scripts allow-same-origin allow-pointer-lock"></iframe>
@@ -103,30 +86,17 @@
 
 <div class="modal" id="form-modal">
     <div class="form-box">
-        <h2>🚀 Опубликовать HTML5-игру</h2>
-        
-        <label>Название игры *</label>
-        <input type="text" id="f-title" placeholder="Например: Космический бой">
-        
-        <label>Жанр *</label>
+        <h2 style="margin:0;">🚀 Опубликовать игру</h2>
+        <input type="text" id="f-title" placeholder="Название игры *">
         <select id="f-genre">
             <option value="Аркада">Аркада</option>
             <option value="Головоломка">Головоломка</option>
             <option value="Экшен">Экшен</option>
             <option value="Платформер">Платформер</option>
         </select>
-        
-        <label>Короткое описание *</label>
-        <textarea id="f-desc" rows="2" placeholder="О чём эта игра и как управлять?"></textarea>
-        
-        <label>Ссылка на браузерную игру (https://...) *</label>
-        <input type="url" id="f-url" placeholder="https://...">
-        
-        <div class="hint" style="background: #252525; padding: 10px; border-radius: 6px; border: 1px dashed #555; color: #ddd;">
-            🖼️ <b>Как загрузить обложку (PNG/JPG):</b><br>
-            Нажми кнопку ниже. Когда откроется окно GitHub, просто <b>перетащи картинку с компьютера</b> прямо в поле текста (или нажми скрепку снизу) и нажми <b>Create</b>.
-        </div>
-        
+        <textarea id="f-desc" rows="2" placeholder="Короткое описание *"></textarea>
+        <input type="url" id="f-url" placeholder="Ссылка на игру (https://...) *">
+        <div class="hint">Когда откроется GitHub, перетащи PNG/JPG обложку в поле текста и нажми Create.</div>
         <div class="form-actions">
             <button class="btn" style="flex:1;" onclick="submitGame()">Продолжить через GitHub</button>
             <button class="close-btn" onclick="closeForm()">Отмена</button>
@@ -134,14 +104,30 @@
     </div>
 </div>
 
-<footer>
-    Площадка только для авторских браузерных HTML5-игр. Все игры проходят ручную модерацию перед публикацией.
-</footer>
+<div class="modal" id="auth-modal">
+    <div class="form-box">
+        <div class="auth-tabs">
+            <button class="auth-tab active" id="tab-login" onclick="switchAuthTab('login')">Вход</button>
+            <button class="auth-tab" id="tab-reg" onclick="switchAuthTab('reg')">Регистрация</button>
+        </div>
+        <div class="error-msg" id="auth-error"></div>
+        <input type="text" id="auth-username" placeholder="Никнейм (от 3 букв)">
+        <input type="password" id="auth-password" placeholder="Пароль (от 4 символов)">
+        <div class="hint">🔒 Профиль сохраняется локально в твоём браузере.</div>
+        <div class="form-actions">
+            <button class="btn" style="flex:1;" id="auth-submit-btn" onclick="handleAuth()">Войти</button>
+            <button class="close-btn" onclick="closeAuth()">Отмена</button>
+        </div>
+    </div>
+</div>
+
+<footer>Площадка авторских браузерных HTML5-игр.</footer>
 <script>
     let allGames = [];
     let currentGenre = 'Все';
+    let authMode = 'login';
+    let currentUser = JSON.parse(localStorage.getItem('wgh_current_user')) || null;
 
-    // Проверка сохранённой темы
     if (localStorage.getItem('theme') === 'light') {
         document.body.classList.add('light-theme');
         document.getElementById('theme-toggle').innerText = '🌙';
@@ -154,16 +140,106 @@
         localStorage.setItem('theme', isLight ? 'light' : 'dark');
     }
 
+    async function hashPassword(password) {
+        const msgBuffer = new TextEncoder().encode(password);
+        const hashBuffer = await crypto.subtle.digest('SHA-256', msgBuffer);
+        return Array.from(new Uint8Array(hashBuffer)).map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    function escapeHtml(text) {
+        const div = document.createElement('div');
+        div.innerText = text;
+        return div.innerHTML;
+    }
+
+    function updateAuthUI() {
+        const authArea = document.getElementById('auth-area');
+        const favBtn = document.getElementById('fav-filter-btn');
+        if (currentUser) {
+            authArea.innerHTML = `<div class="user-pill"><span>👤 <b>${escapeHtml(currentUser.username)}</b></span><button class="logout-btn" onclick="logout()">Выйти</button></div>`;
+            favBtn.style.display = 'inline-block';
+        } else {
+            authArea.innerHTML = `<button class="btn-secondary" onclick="openAuth()">👤 Войти</button>`;
+            favBtn.style.display = 'none';
+            if (currentGenre === 'Избранное') setGenre('Все', document.querySelector('.genre-btn'));
+        }
+    }
+
+    function openAuth() {
+        document.getElementById('auth-error').style.display = 'none';
+        document.getElementById('auth-username').value = '';
+        document.getElementById('auth-password').value = '';
+        document.getElementById('auth-modal').style.display = 'flex';
+    }
+
+    function closeAuth() { document.getElementById('auth-modal').style.display = 'none'; }
+
+    function switchAuthTab(mode) {
+        authMode = mode;
+        document.getElementById('tab-login').classList.toggle('active', mode === 'login');
+        document.getElementById('tab-reg').classList.toggle('active', mode === 'reg');
+        document.getElementById('auth-submit-btn').innerText = mode === 'login' ? 'Войти' : 'Создать аккаунт';
+        document.getElementById('auth-error').style.display = 'none';
+    }
+
+    function showAuthError(msg) {
+        const err = document.getElementById('auth-error');
+        err.innerText = msg;
+        err.style.display = 'block';
+    }
+
+    async function handleAuth() {
+        const username = document.getElementById('auth-username').value.trim();
+        const password = document.getElementById('auth-password').value;
+        if (username.length < 3) return showAuthError('Ник от 3 символов');
+        if (password.length < 4) return showAuthError('Пароль от 4 символов');
+
+        const users = JSON.parse(localStorage.getItem('wgh_users')) || {};
+        const passHash = await hashPassword(password);
+
+        if (authMode === 'reg') {
+            if (users[username.toLowerCase()]) return showAuthError('Ник уже занят!');
+            users[username.toLowerCase()] = { username: username, passwordHash: passHash, favorites: [] };
+            localStorage.setItem('wgh_users', JSON.stringify(users));
+            currentUser = users[username.toLowerCase()];
+        } else {
+            const user = users[username.toLowerCase()];
+            if (!user || user.passwordHash !== passHash) return showAuthError('Неверный ник или пароль');
+            currentUser = user;
+        }
+        localStorage.setItem('wgh_current_user', JSON.stringify(currentUser));
+        updateAuthUI();
+        renderGames(allGames);
+        closeAuth();
+    }
+
+    function logout() {
+        currentUser = null;
+        localStorage.removeItem('wgh_current_user');
+        updateAuthUI();
+        renderGames(allGames);
+    }
+
+    function toggleFavorite(title) {
+        if (!currentUser) return openAuth();
+        const users = JSON.parse(localStorage.getItem('wgh_users')) || {};
+        if (!currentUser.favorites) currentUser.favorites = [];
+        const idx = currentUser.favorites.indexOf(title);
+        if (idx === -1) currentUser.favorites.push(title);
+        else currentUser.favorites.splice(idx, 1);
+        users[currentUser.username.toLowerCase()] = currentUser;
+        localStorage.setItem('wgh_users', JSON.stringify(users));
+        localStorage.setItem('wgh_current_user', JSON.stringify(currentUser));
+        filterGames();
+    }
     fetch('games.json?v=' + Date.now())
-        .then(response => response.json())
+        .then(r => r.json())
         .then(games => {
             allGames = games;
             document.getElementById('games-count').innerText = games.length + ' игр';
+            updateAuthUI();
             renderGames(allGames);
-
-            // Если друг перешёл по прямой ссылке на игру (?play=Название) — сразу открываем её
-            const params = new URLSearchParams(window.location.search);
-            const gameToPlay = params.get('play');
+            const gameToPlay = new URLSearchParams(window.location.search).get('play');
             if (gameToPlay) {
                 const found = allGames.find(g => g.title === gameToPlay);
                 if (found) openGame(found.title, found.url);
@@ -179,34 +255,31 @@
         container.innerHTML = '';
         list.forEach(game => {
             const genreName = game.genre || 'Аркада';
-            const coverHtml = game.image 
-                ? `<img src="${game.image}" class="cover" alt="Обложка">` 
-                : `<div class="cover">🕹️</div>`;
+            const coverHtml = game.image ? `<img src="${game.image}" class="cover">` : `<div class="cover">🕹️</div>`;
+            const isFav = currentUser && currentUser.favorites && currentUser.favorites.includes(game.title);
             container.innerHTML += `
                 <div class="card">
                     ${coverHtml}
                     <div class="card-body">
                         <div>
-                            <span class="tag">${genreName}</span>
-                            <h3>${game.title}</h3>
-                            <div class="author">Автор: ${game.author}</div>
-                            <p>${game.description}</p>
+                            <span class="tag">${escapeHtml(genreName)}</span>
+                            <h3>${escapeHtml(game.title)}</h3>
+                            <div class="author">Автор: ${escapeHtml(game.author)}</div>
+                            <p>${escapeHtml(game.description)}</p>
                         </div>
                         <div class="card-actions">
-                            <button class="play-btn" onclick="openGame('${game.title}', '${game.url}')">▶ Играть</button>
-                            <button class="share-btn" onclick="shareGame('${game.title}')" title="Скопировать ссылку на игру">🔗</button>
+                            <button class="play-btn" onclick="openGame('${escapeHtml(game.title)}', '${game.url}')">▶ Играть</button>
+                            <button class="${isFav ? 'icon-btn fav-active' : 'icon-btn'}" onclick="toggleFavorite('${escapeHtml(game.title)}')">${isFav ? '❤️' : '🤍'}</button>
+                            <button class="icon-btn" onclick="shareGame('${escapeHtml(game.title)}')">🔗</button>
                         </div>
                     </div>
-                </div>
-            `;
+                </div>`;
         });
     }
 
     function shareGame(title) {
-        const shareUrl = window.location.origin + window.location.pathname + '?play=' + encodeURIComponent(title);
-        navigator.clipboard.writeText(shareUrl).then(() => {
-            alert('Ссылка на игру «' + title + '» скопирована! Отправь её другу — игра откроется у него сразу.');
-        });
+        const url = window.location.origin + window.location.pathname + '?play=' + encodeURIComponent(title);
+        navigator.clipboard.writeText(url).then(() => alert('Ссылка скопирована!'));
     }
 
     function setGenre(genre, btn) {
@@ -217,41 +290,29 @@
     }
 
     function filterGames() {
-        const query = document.getElementById('search-input').value.toLowerCase();
-        const filtered = allGames.filter(g => {
-            const matchText = g.title.toLowerCase().includes(query) || g.author.toLowerCase().includes(query);
-            const gGenre = g.genre || 'Аркада';
-            const matchGenre = currentGenre === 'Все' || gGenre === currentGenre;
-            return matchText && matchGenre;
-        });
-        renderGames(filtered);
+        const q = document.getElementById('search-input').value.toLowerCase();
+        renderGames(allGames.filter(g => {
+            const matchText = g.title.toLowerCase().includes(q) || g.author.toLowerCase().includes(q);
+            if (currentGenre === 'Избранное') return matchText && currentUser && currentUser.favorites && currentUser.favorites.includes(g.title);
+            return matchText && (currentGenre === 'Все' || (g.genre || 'Аркада') === currentGenre);
+        }));
     }
 
-    function openForm() {
-        document.getElementById('form-modal').style.display = 'flex';
-    }
-
-    function closeForm() {
-        document.getElementById('form-modal').style.display = 'none';
-    }
+    function openForm() { document.getElementById('form-modal').style.display = 'flex'; }
+    function closeForm() { document.getElementById('form-modal').style.display = 'none'; }
 
     function submitGame() {
         const title = document.getElementById('f-title').value.trim();
         const genre = document.getElementById('f-genre').value;
         const desc = document.getElementById('f-desc').value.trim();
         const url = document.getElementById('f-url').value.trim();
-
-        if (!title || !desc || !url.startsWith('https://')) {
-            alert('Пожалуйста, заполни название, описание и правильную ссылку (начинается с https://)');
-            return;
-        }
+        if (!title || !desc || !url.startsWith('https://')) return alert('Заполни все поля правильно!');
 
         const user = window.location.hostname.split('.')[0];
         const repo = window.location.pathname.split('/')[1];
-        const text = `Название: ${title}\nЖанр: ${genre}\nОписание: ${desc}\nСсылка на игру: ${url}\n\n(Перетащи сюда PNG/JPG обложку перед нажатием Create):`;
-        const baseUrl = ['https:', '', 'github.com', user, repo, 'issues', 'new'].join('/');
-        const fullUrl = baseUrl + '?title=' + encodeURIComponent('Игра: ' + title) + '&body=' + encodeURIComponent(text);
-
+        const nick = currentUser ? `\nНик на сайте: ${currentUser.username}` : '';
+        const text = `Название: ${title}\nЖанр: ${genre}${nick}\nОписание: ${desc}\nСсылка на игру: ${url}\n\n(Перетащи сюда обложку):`;
+        const fullUrl = `https://github.com{user}/${repo}/issues/new?title=${encodeURIComponent('Игра: ' + title)}&body=${encodeURIComponent(text)}`;
         window.open(fullUrl, '_blank');
         closeForm();
     }
@@ -268,14 +329,10 @@
     }
 
     function toggleFullscreen() {
-        const frame = document.getElementById('game-frame');
-        if (frame.requestFullscreen) {
-            frame.requestFullscreen();
-        } else if (frame.webkitRequestFullscreen) {
-            frame.webkitRequestFullscreen();
-        }
+        const f = document.getElementById('game-frame');
+        if (f.requestFullscreen) f.requestFullscreen();
+        else if (f.webkitRequestFullscreen) f.webkitRequestFullscreen();
     }
 </script>
-
 </body>
 </html>
